@@ -1,0 +1,24 @@
+{
+  "name": "advanced-ecommerce-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev": "npm run dev --workspaces --if-present --parallel",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "seed:admin": "npm run seed:admin -w backend",
+    "seed:store": "npm run seed:store -w backend",
+    "seed:demo": "npm run seed:demo -w backend",
+    "seed:all": "npm run seed:admin && npm run seed:store && npm run seed:demo",
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "lint": "npm run lint -w frontend && npm run lint -w backend"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
